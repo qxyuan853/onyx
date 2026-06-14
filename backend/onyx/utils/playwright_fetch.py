@@ -300,6 +300,11 @@ def fetch_rendered_html(
                 except PlaywrightTimeoutError:
                     pass
 
+                validate_outbound_http_url(
+                    page.url,
+                    allow_private_network=allow_private_network,
+                    block_loopback_and_link_local=True,
+                )
                 html = page.content()
                 final_url = page.url
                 last_modified = (
